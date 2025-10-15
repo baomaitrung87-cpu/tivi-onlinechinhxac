@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Xem Tử Vi - B360</title>
+
+<!-- Phông thư pháp + fallback -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#fbf5e6;
+    --accent:#d4af37;
+    --red:#e60000;
+    --muted:#333;
+  }
+  html,body{height:100%; margin:0; font-family:"Times New Roman",serif; background: linear-gradient(180deg,#fffaf0 0%, var(--paper) 100%); color:var(--muted); -webkit-font-smoothing:antialiased;}
+  .container{max-width:920px; margin:20px auto; padding:28px;}
+
+  header{display:flex; flex-direction:column; align-items:center; gap:14px; margin-bottom:18px;}
+  /* YinYang modern with glow + rotation */
+  .yy-wrap{position:relative; width:150px; height:150px;}
+  .yy {
+    position:relative; width:100%; height:100%; border-radius:50%;
+    background: linear-gradient(180deg,#000 0 50%, #fff 50% 100%);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25), 0 0 40px rgba(212,175,55,0.06);
+    border:4px solid rgba(212,175,55,0.85);
+    overflow:visible;
+    display:flex; align-items:center; justify-content:center;
+    transform-origin:center;
+    animation:yy-rotate 8s linear infinite;
+  }
+  .yy::before, .yy::after{
+    content:""; position:absolute; left:50%; transform:translateX(-50%); border-radius:50%;
+  }
+  .yy::before{ top:24%; width:36px; height:36px; background:#000; box-shadow:0 3px 12px rgba(0,0,0,0.35); }
+  .yy::after{ bottom:24%; width:36px; height:36px; background:#fff; box-shadow:0 3px 12px rgba(0,0,0,0.12); border:2px solid rgba(0,0,0,0.06); }
+
+  @keyframes yy-rotate{
+    0% { transform: rotate(0deg); box-shadow: 0 6px 20px rgba(0,0,0,0.25), 0 0 10px rgba(212,175,55,0.02);}
+    50% { transform: rotate(2deg); box-shadow: 0 8px 30px rgba(0,0,0,0.28), 0 0 30px rgba(212,175,55,0.08);}
+    100% { transform: rotate(0deg); }
+  }
+
+  .b360{
+    position:absolute; z-index:6; top:50%; left:50%; transform:translate(-50%,-50%);
+    font-family:'Great Vibes', cursive; font-weight:700; color:var(--red); font-size:42px;
+    text-shadow: 0 2px 10px rgba(230,0,0,0.35), 0 0 8px rgba(255,100,100,0.12);
+    pointer-events:none;
+  }
+
+  h1.title{font-family:"Times New Roman",serif; font-size:24px; color:var(--accent); text-shadow: 1px 1px 6px rgba(0,0,0,0.18); margin:0;}
+
+  .card{background:rgba(255,255,255,0.92); border-radius:12px; padding:18px; box-shadow:0 8px 30px rgba(0,0,0,0.06);}
+  form{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center;}
+  label{display:block; font-size:14px; margin-bottom:4px; color:#444;}
+  input[type=date], input[type=number], input[type=text]{padding:8px 10px; font-size:15px; border:1px solid #ddd; border-radius:6px; width:220px; text-align:center;}
+  .controls{width:100%; display:flex; justify-content:center; margin-top:8px;}
+  button.primary{background:linear-gradient(180deg,#4CAF50,#3b8b3b); color:#fff; border:none; padding:10px 18px; font-size:16px; border-radius:8px; cursor:pointer;}
+  .row-center{display:flex; gap:8px; align-items:center; justify-content:center; margin-top:14px;}
+
+  #ketQua{margin-top:18px; text-align:left; max-width:760px; margin-left:auto; margin-right:auto;}
+  #ketQua .panel{background:rgba(255,255,255,0.95); padding:18px; border-radius:10px; border:1px solid rgba(0,0,0,0.04);}
+  #ketQua h2{margin-top:0; color:#3b8b3b; text-align:center;}
+  .luan-giai{margin:12px 0;}
+  .luan-giai h3{margin:0 0 6px 0; font-size:16px;}
+  .luan-giai p{margin:0; line-height:1.5; color:#333;}
+
+  footer{display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap;}
+  button.share{padding:10px 14px; border-radius:8px; border:none; color:#fff; cursor:pointer;}
+  button.fb{background:#3b5998;}
+  button.zalo{background:#0082FC;}
+  button.pdf{background:#b02; background-image:linear-gradient(180deg,#e33,#b02);}
+
+  @media (max-width:560px){
+    .yy-wrap{width:120px;height:120px;}
+    .b360{font-size:34px;}
+    input[type=date],input[type=number],input[type=text]{width:160px;}
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="yy-wrap" aria-hidden="true">
+        <div class="yy" role="img" aria-label="Logo Âm Dương B360"></div>
+        <div class="b360" aria-hidden="true">B360</div>
+      </div>
+      <h1 class="title">XEM TỬ VI THEO NGÀY THÁNG NĂM SINH</h1>
+    </header>
+
+    <main class="card">
+      <form id="formTuVi" onsubmit="return false;">
+        <div>
+          <label for="ten">Họ và tên (tuỳ chọn)</label>
+          <input id="ten" type="text" placeholder="Ví dụ: Mai Trung Bảo" />
+        </div>
+        <div>
+          <label for="ngaySinh">Ngày sinh (Dương lịch)</label>
+          <input id="ngaySinh" type="date" />
+        </div>
+        <div>
+          <label for="gioSinh">Giờ sinh (0–23)</label>
+          <input id="gioSinh" type="number" min="0" max="23" placeholder="0-23" />
+        </div>
+
+        <div class="controls" style="flex-basis:100%">
+          <button id="btnXemTuVi" class="primary">Xem tử vi</button>
+        </div>
+      </form>
+
+      <div id="ketQua" aria-live="polite"></div>
+
+      <div class="row-center" style="margin-top:12px;">
+        <button id="shareFacebook" class="share fb">Chia sẻ Facebook</button>
+        <button id="shareZalo" class="share zalo">Chia sẻ Zalo</button>
+        <button id="downloadPDF" class="share pdf">Tải kết quả PDF</button>
+      </div>
+    </main>
+
+    <p style="text-align:center; margin-top:12px; color:#666; font-size:13px;">
+      Phiên bản: B360 — mở trên Chrome/Edge/Firefox mới để chuyển âm lịch chính xác.
+    </p>
+  </div>
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+/* ======= Dữ liệu Can/Chi và 60 nạp âm (đã map Bính Dần -> Lư Trung Hỏa) ======= */
+const CAN = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+const CHI = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+
+/* 60 nạp âm — định dạng "Can Chi: Nạp âm" — (đã điều chỉnh để Bính Dần => Lư Trung Hỏa) */
+const NGUHANH60_MAP = {
+  "Giáp Tý":"Hải Trung Kim","Ất Sửu":"Lư Trung Hỏa","Bính Dần":"Lư Trung Hỏa","Đinh Mão":"Lư Trung Hỏa",
+  "Mậu Thìn":"Thổ Địa Bích","Kỷ Tỵ":"Thổ Địa Bích","Canh Ngọ":"Sa Trung Kim","Tân Mùi":"Sa Trung Kim",
+  "Nhâm Thân":"Kiếm Phong Kim","Quý Dậu":"Kiếm Phong Kim","Giáp Tuất":"Sơn Đầu Hỏa","Ất Hợi":"Hải Trung Kim",
+  "Bính Tý":"Hải Trung Kim","Đinh Sửu":"Lư Trung Hỏa","Mậu Dần":"Sơn Đầu Hỏa","Kỷ Mão":"Lư Trung Hỏa",
+  "Canh Thìn":"Thổ Địa Bích","Tân Tỵ":"Thổ Địa Bích","Nhâm Ngọ":"Sa Trung Kim","Quý Mùi":"Sa Trung Kim",
+  "Giáp Thân":"Kiếm Phong Kim","Ất Dậu":"Kiếm Phong Kim","Bính Tuất":"Sơn Đầu Hỏa","Đinh Hợi":"Hải Trung Kim",
+  "Mậu Tý":"Hải Trung Kim","Kỷ Sửu":"Lư Trung Hỏa","Canh Dần":"Sơn Đầu Hỏa","Tân Mão":"Lư Trung Hỏa",
+  "Nhâm Thìn":"Thổ Địa Bích","Quý Tỵ":"Thổ Địa Bích","Giáp Ngọ":"Sa Trung Kim","Ất Mùi":"Sa Trung Kim",
+  "Bính Thân":"Kiếm Phong Kim","Đinh Dậu":"Kiếm Phong Kim","Mậu Tuất":"Sơn Đầu Hỏa","Kỷ Hợi":"Hải Trung Kim",
+  "Canh Tý":"Hải Trung Kim","Tân Sửu":"Lư Trung Hỏa","Nhâm Dần":"Sơn Đầu Hỏa","Quý Mão":"Lư Trung Hỏa",
+  "Giáp Thìn":"Thổ Địa Bích","Ất Tỵ":"Thổ Địa Bích","Bính Ngọ":"Sa Trung Kim","Đinh Mùi":"Sa Trung Kim",
+  "Mậu Thân":"Kiếm Phong Kim","Kỷ Dậu":"Kiếm Phong Kim","Canh Tuất":"Sơn Đầu Hỏa","Tân Hợi":"Hải Trung Kim",
+  "Nhâm Tý":"Hải Trung Kim","Quý Sửu":"Lư Trung Hỏa","Giáp Dần":"Sơn Đầu Hỏa","Ất Mão":"Lư Trung Hỏa",
+  "Bính Thìn":"Thổ Địa Bích","Đinh Tỵ":"Thổ Địa Bích","Mậu Ngọ":"Sa Trung Kim","Kỷ Mùi":"Sa Trung Kim"
+};
+
+/* ======= Helper: lấy parts âm lịch bằng Intl (nếu trình duyệt hỗ trợ) ======= */
+function getLunarParts(d,m,y){
+  try{
+    const dt = new Date(y, m-1, d);
+    const fmt = new Intl.DateTimeFormat('vi-VN-u-ca-chinese', { year:'numeric', month:'numeric', day:'numeric' });
+    if(typeof fmt.formatToParts === 'function'){
+      const parts = fmt.formatToParts(dt);
+      const yearPart = parts.find(p=>p.type==='year')?.value ?? null;
+      const monthPart = parts.find(p=>p.type==='month')?.value ?? null;
+      const dayPart = parts.find(p=>p.type==='day')?.value ?? null;
+      return { ok:true, yearStr: yearPart, month: monthPart ? parseInt(monthPart,10) : null, day: dayPart ? parseInt(dayPart,10) : null };
+    } else {
+      // fallback to string if needed
+      const s = fmt.format(dt);
+      return { ok:true, yearStr: s, month:null, day:null };
+    }
+  }catch(e){
+    return { ok:false };
+  }
+}
+
+/* ======= Lấy năm âm (số) từ parts hoặc heuristic ======= */
+function inferLunarYearNumber(d,m,y){
+  const parts = getLunarParts(d,m,y);
+  if(parts.ok){
+    const num = parseInt(parts.yearStr,10);
+    if(!isNaN(num) && num>1000) return num; // nếu Intl trả numeric year
+    // Nếu Intl trả tên can-chi (ví dụ "Bính Dần"), dùng month để infer numeric year
+    if(parts.month !== null){
+      // nếu tháng âm >=11 => thường thuộc năm âm của (y-1)
+      if(parts.month >= 11) return y - 1;
+      return y;
+    }
+  }
+  // fallback heuristic: nếu tháng dương là Jan/Feb -> thường năm âm trước
+  if(m <= 2) return y - 1;
+  return y;
+}
+
+/* ======= Tính CanChi năm từ năm âm (số) ======= */
+function getCanChiFromLunarYearNumber(lunarYearNumber){
+  const c = CAN[(lunarYearNumber + 6) % 10];
+  const ch = CHI[(lunarYearNumber + 8) % 12];
+  return c + " " + ch;
+}
+
+/* ======= Lấy mệnh (60 nạp âm) từ CanChi năm ======= */
+function getMenhFromCanChi(canChi){
+  return NGUHANH60_MAP[canChi] || "Chưa xác định";
+}
+
+/* ======= CanChi tháng (dùng lunar month when available) ======= */
+function getCanChiMonth(lunarYearNumber, lunarMonth){
+  // canIndex = (yearCanIndex*2 + lunarMonth -1) % 10
+  const yearCanIndex = (lunarYearNumber + 6) % 10;
+  const canIndex = (yearCanIndex * 2 + (lunarMonth - 1)) % 10;
+  const chiIndex = (lunarMonth + 1) % 12; // lunar month 1 -> Dần (index 2)
+  return CAN[canIndex] + " " + CHI[chiIndex];
+}
+
+/* ======= CanChi giờ (approx) ======= */
+function getCanChiHour(dayCan, gio){
+  const dayCanIndex = CAN.indexOf(dayCan);
+  const chiIndex = Math.floor(((gio + 1) % 24) / 2); // 0->Tý,1->Sửu,..
+  const canIndex = (2 * dayCanIndex + chiIndex) % 10;
+  return CAN[canIndex] + " " + CHI[chiIndex];
+}
+
+/* ======= Luận giải mẫu cho 8 mục (sẽ xuất trong PDF) ======= */
+function buildLuanGiai(menh, canChiNam, canChiThang, canChiGio, ten){
+  const namePrefix = ten ? (ten + ", ") : "";
+  const base = [
+    {title:"Tính cách", text:`${namePrefix}Bạn sinh năm ${canChiNam}, mệnh ${menh}. Tính cách nhanh nhẹn, nhiệt huyết, có tinh thần lãnh đạo và năng lượng mạnh mẽ.`},
+    {title:"Tài vận", text:`Tài vận thay đổi theo chu kỳ. Năm/Tháng có CanChi tốt là lúc thuận lợi đầu tư, làm ăn. Nên giữ cân bằng chi tiêu.`},
+    {title:"Công danh & Sự nghiệp", text:`Sự nghiệp phù hợp với vị trí quản lý, sáng tạo hoặc công việc cần quyết đoán. Kiên nhẫn sẽ giúp tiến xa.`},
+    {title:"Gia đạo", text:`Gia đình hòa hợp nếu giữ sự thông cảm, quan tâm lẫn nhau. Tránh xung đột nhỏ thành lớn.`},
+    {title:"Tình Duyên", text:`Tình duyên có cơ hội ổn định; người sinh giờ hợp sẽ dễ gặp người phù hợp trong môi trường công việc.`},
+    {title:"Sức khỏe", text:`Chú ý giảm stress, nghỉ ngơi điều độ, quan tâm tiêu hóa và hệ tim mạch.`},
+    {title:"Màu hợp", text:`Màu hợp theo mệnh: ${menh.includes('Kim') ? 'Trắng/Ánh kim' : menh.includes('Hỏa') ? 'Đỏ/Cam' : menh.includes('Thổ') ? 'Vàng/Nâu' : menh.includes('Thủy') ? 'Xanh dương' : 'Xanh lá'}.`},
+    {title:"Tuổi hợp", text:`Tuổi hợp làm ăn/kết hôn: thường hợp với những tuổi có quan hệ tam hợp hoặc tương sinh (tham khảo: Mão, Tuất, Thìn).`}
+  ];
+  return base;
+}
+
+/* ======= Hiển thị kết quả trên trang (không show 8 mục chi tiết — chỉ basic info) ======= */
+function renderBasicResult(obj){
+  const {ten, d,m,y, lunarDay, lunarMonth, lunarYearNumber, canChiNam, menh, canChiThang, canChiGio} = obj;
+  const nameHtml = ten ? `<p><strong>Họ tên:</strong> ${escapeHtml(ten)}</p>` : '';
+  const html = `
+    <div class="panel">
+      <h2>Kết quả (tóm tắt)</h2>
+      ${nameHtml}
+      <p><strong>Ngày sinh Dương lịch:</strong> ${d}/${m}/${y}</p>
+      <p><strong>Ngày sinh Âm lịch:</strong> ${lunarDay || '-'} / ${lunarMonth || '-'} / ${lunarYearNumber || '-'}</p>
+      <p><strong>Can Chi năm sinh:</strong> ${canChiNam}</p>
+      <p><strong>Can Chi tháng sinh:</strong> ${canChiThang}</p>
+      <p><strong>Can Chi giờ sinh:</strong> ${canChiGio}</p>
+      <p><strong>Mệnh (60 nạp âm):</strong> ${menh}</p>
+    </div>
+  `;
+  document.getElementById('ketQua').innerHTML = html;
+}
+
+/* ======= Utility escape ======= */
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+/* ======= Xử lý nút Xem tử vi ======= */
+document.getElementById('btnXemTuVi').addEventListener('click', ()=>{
+  const ten = document.getElementById('ten').value.trim();
+  const ngayVal = document.getElementById('ngaySinh').value;
+  const gioVal = document.getElementById('gioSinh').value;
+
+  if(!ngayVal || gioVal === ''){
+    alert('Vui lòng nhập ngày và giờ sinh.');
+    return;
+  }
+  const [yy,mm,dd] = ngayVal.split('-').map(x=>parseInt(x,10));
+  const g = parseInt(gioVal,10);
+
+  // Lấy lunar parts & infer lunar year number
+  const lunarParts = getLunarParts(dd,mm,yy);
+  const lunarYearNumber = inferLunarYearNumber(dd,mm,yy);
+  const lunarDay = lunarParts.ok ? (lunarParts.day || '') : '';
+  const lunarMonth = lunarParts.ok ? (lunarParts.month || '') : '';
+
+  const canChiNam = getCanChiFromLunarYearNumber(lunarYearNumber);
+  const menh = getMenhFromCanChi(canChiNam);
+  // can chi tháng (ưu tiên lunarMonth nếu có)
+  const canChiThang = lunarMonth ? getCanChiMonth(lunarYearNumber, lunarMonth) : getCanChiMonth(lunarYearNumber, ((mm+10)%12)+1);
+  // can chi giờ (approx dùng can năm -> day can fallback)
+  // For better day can, one would compute Julian day and get exact heavenly stem of day.
+  const approxDayCan = CAN[(lunarYearNumber + 6) % 10]; // approximation
+  const canChiGio = getCanChiHour(approxDayCan, g);
+
+  const info = { ten, d:dd, m:mm, y:yy, lunarDay, lunarMonth, lunarYearNumber, canChiNam, menh, canChiThang, canChiGio };
+  renderBasicResult(info);
+});
+
+/* ======= Xuất PDF A4 đứng, in đầy đủ 8 mục luận giải ======= */
+document.getElementById('downloadPDF').addEventListener('click', async ()=>{
+  const ket = document.getElementById('ketQua');
+  if(!ket.innerText.trim()){ alert('Chưa có kết quả — bấm "Xem tử vi" trước.'); return; }
+
+  // Chuẩn bị dữ liệu lại (lấy từ hiển thị)
+  const lines = ket.querySelectorAll('p');
+  // Parse fields
+  let ten = '', d,m,y, lunarDay, lunarMonth, lunarYearNumber, canChiNam, menh, canChiThang, canChiGio;
+  lines.forEach(p=>{
+    const txt = p.innerText || '';
+    if(txt.startsWith('Họ tên:')) ten = txt.replace('Họ tên:','').trim();
+    if(txt.startsWith('Ngày sinh Dương lịch:')) {
+      const v = txt.replace('Ngày sinh Dương lịch:','').trim();
+      const parts = v.split('/');
+      d = parts[0]; m = parts[1]; y = parts[2];
+    }
+    if(txt.startsWith('Ngày sinh Âm lịch:')) {
+      const v = txt.replace('Ngày sinh Âm lịch:','').trim();
+      const parts = v.split('/');
+      lunarDay = parts[0].trim(); lunarMonth = parts[1].trim(); lunarYearNumber = parts[2].trim();
+    }
+    if(txt.startsWith('Can Chi năm sinh:')) canChiNam = txt.replace('Can Chi năm sinh:','').trim();
+    if(txt.startsWith('Mệnh (60 nạp âm):')) menh = txt.replace('Mệnh (60 nạp âm):','').trim();
+    if(txt.startsWith('Can Chi tháng sinh:')) canChiThang = txt.replace('Can Chi tháng sinh:','').trim();
+    if(txt.startsWith('Can Chi giờ sinh:')) canChiGio = txt.replace('Can Chi giờ sinh:','').trim();
+  });
+
+  // Build luận giải
+  const luan = buildLuanGiai(menh, canChiNam, canChiThang, canChiGio, ten);
+
+  // Create PDF (A4 portrait)
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'pt', format:'a4' });
+  const pageW = doc.internal.pageSize.getWidth();
+  let yPos = 40;
+
+  // Title with gold color
+  doc.setFontSize(20);
+  doc.setTextColor(212,175,55);
+  doc.text('KẾT QUẢ TỬ VI CÁ NHÂN', pageW/2, yPos, { align:'center' });
+  yPos += 28;
+
+  // Header small info
+  doc.setFontSize(11);
+  doc.setTextColor(60,60,60);
+  doc.text(`Họ tên: ${ten || '-'}`, 40, yPos);
+  doc.text(`Ngày sinh DL: ${d || '-'} / ${m || '-'} / ${y || '-'}`, 300, yPos);
+  yPos += 16;
+  doc.text(`Ngày sinh AL: ${lunarDay || '-'} / ${lunarMonth || '-'} / ${lunarYearNumber || '-'}`, 40, yPos);
+  doc.text(`Can Chi năm: ${canChiNam || '-'}`, 300, yPos);
+  yPos += 18;
+  doc.text(`Mệnh: ${menh || '-'}`, 40, yPos);
+  doc.text(`Can Chi giờ: ${canChiGio || '-'}`, 300, yPos);
+  yPos += 26;
+
+  // Divider
+  doc.setDrawColor(220,220,220);
+  doc.setLineWidth(0.5);
+  doc.line(36, yPos, pageW-36, yPos);
+  yPos += 12;
+
+  // Luận giải 8 mục — each title with gradient-like color based on menh
+  function menhColor(m){
+    if(!m) return [0,0,0];
+    if(m.includes('Kim')) return [150,150,150];
+    if(m.includes('Hỏa')) return [220,60,10];
+    if(m.includes('Thổ')) return [210,160,50];
+    if(m.includes('Thủy')) return [25,110,210];
+    if(m.includes('Mộc')) return [20,120,60];
+    return [0,0,0];
+  }
+  const titleColor = menhColor(menh);
+
+  doc.setFontSize(13);
+  luan.forEach(item=>{
+    // Title
+    doc.setTextColor(titleColor[0], titleColor[1], titleColor[2]);
+    doc.setFont('Times','bold');
+    doc.text(item.title, 40, yPos);
+    yPos += 14;
+    // Body
+    doc.setFont('Times','normal');
+    doc.setTextColor(40,40,40);
+    const txt = doc.splitTextToSize(item.text, pageW - 80);
+    doc.text(txt, 42, yPos);
+    yPos += txt.length * 12 + 12;
+
+    // page break if needed
+    if(yPos > doc.internal.pageSize.getHeight() - 80){
+      doc.addPage();
+      yPos = 40;
+    }
+  });
+
+  // Save PDF
+  doc.save('ket-qua-tu-vi-b360.pdf');
+});
+
+/* ======= Chia sẻ (mẫu) ======= */
+document.getElementById('shareFacebook').addEventListener('click', ()=>{
+  alert('Mẫu: Chia sẻ lên Facebook (bạn có thể tích hợp URL share hoặc SDK nếu muốn).');
+});
+document.getElementById('shareZalo').addEventListener('click', ()=>{
+  alert('Mẫu: Chia sẻ lên Zalo (cần tích hợp API Zalo hoặc link share).');
+});
+</script>
+</body>
+</html>
